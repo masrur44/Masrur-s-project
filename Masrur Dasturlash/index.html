@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness Club Boshqaruv Platformasi</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="logo-container">
+                <i class="fa-solid fa-dumbbell logo-icon"></i>
+                <span class="logo-text">FitnesPRO</span>
+            </div>
+
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a class="nav-link active" data-view="dashboard">
+                        <i class="fa-solid fa-chart-line"></i>
+                        <span>Umumiy (Dashboard)</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-view="members">
+                        <i class="fa-solid fa-users"></i>
+                        <span>A'zolar</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-view="tariffs">
+                        <i class="fa-solid fa-clipboard-list"></i>
+                        <span>Tariflar</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-view="bank">
+                        <i class="fa-solid fa-wallet"></i>
+                        <span>Bank hisobi</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-view="settings">
+                        <i class="fa-solid fa-gear"></i>
+                        <span>Sozlamalar</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-view="coaches">
+                        <i class="fa-solid fa-user-group"></i>
+                        <span>Murabbiylar</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div style="margin-top: auto; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.1);">
+                <a href="client.html" class="nav-link" style="color: var(--success-color);">
+                    <i class="fa-solid fa-mobile-screen"></i>
+                    <span>Mijoz Ko'rinishi</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header>
+                <h1 class="page-title" id="page-title">Umumiy Ko'rinish</h1>
+                <div class="head-actions">
+                    <button class="btn btn-outline" id="theme-toggle">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- VIEWS -->
+
+            <!-- Dashboard View -->
+            <section id="dashboard" class="view-section active">
+                <div class="stats-grid">
+                    <div class="card stat-card">
+                        <div class="stat-title">Jami A'zolar</div>
+                        <div class="stat-value">1,245</div>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="stat-title">Faol Obunalar</div>
+                        <div class="stat-value">892</div>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="stat-title">Oylik Daromad</div>
+                        <div class="stat-value">45,200,000 UZS</div>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="stat-title">Yangi A'zolar (Bugun)</div>
+                        <div class="stat-value">+12</div>
+                    </div>
+                </div>
+
+                <!-- Requests Section (New) -->
+                <div class="card" id="requests-card" style="display: none; border: 1px solid var(--primary-color);">
+                    <h3 style="color: var(--primary-color);"><i class="fa-solid fa-bell"></i> Kutilayotgan So'rovlar
+                        (Tarif)</h3>
+                    <div class="table-container" style="margin-top: 1rem;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Mijoz</th>
+                                    <th>Tarif</th>
+                                    <th>Narxi</th>
+                                    <th>Amallar</th>
+                                </tr>
+                            </thead>
+                            <tbody id="requests-list">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Oxirgi To'lovlar</h3>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Mijozi</th>
+                                    <th>Tarif</th>
+                                    <th>Summa</th>
+                                    <th>Sana</th>
+                                    <th>Holat</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Azizbek Tursunov</td>
+                                    <td>Oylik Standart</td>
+                                    <td>350,000 UZS</td>
+                                    <td>05.02.2026</td>
+                                    <td style="color: var(--success-color);">To'landi</td>
+                                </tr>
+                                <tr>
+                                    <td>Malika Karimova</td>
+                                    <td>Yillik VIP</td>
+                                    <td>3,500,000 UZS</td>
+                                    <td>05.02.2026</td>
+                                    <td style="color: var(--success-color);">To'landi</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Members View (NEW) -->
+            <section id="members" class="view-section">
+                <div class="card">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 10px;">
+                        <h3>Barcha A'zolar</h3>
+                        <div style="display: flex; gap: 10px;">
+                            <input type="text" id="member-search" placeholder="Ism bo'yicha qidirsh..."
+                                style="padding: 0.5rem; border: 1px solid var(--border-color); border-radius: var(--radius); outline: none;">
+                            <button class="btn btn-primary" onclick="addMemberMock()"><i
+                                    class="fa-solid fa-user-plus"></i> Yangi A'zo</button>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>F.I.SH</th>
+                                    <th>Telefon</th>
+                                    <th>Tarif</th>
+                                    <th>Holat</th>
+                                    <th>Amallar</th>
+                                </tr>
+                            </thead>
+                            <tbody id="members-list">
+                                <!-- JS will populate -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tariffs View -->
+            <section id="tariffs" class="view-section">
+                <div class="card">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                        <h3>Mavjud Tariflar</h3>
+                        <button class="btn btn-primary"><i class="fa-solid fa-plus"></i> Yangi Tarif</button>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Nomi</th>
+                                    <th>Narxi</th>
+                                    <th>Muddat</th>
+                                    <th>Amallar</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tariffs-list">
+                                <!-- JS will populate this -->
+                                <tr>
+                                    <td>Standart Oylik</td>
+                                    <td>350,000 UZS</td>
+                                    <td>30 kun</td>
+                                    <td>
+                                        <button class="btn btn-outline" style="padding: 0.25rem 0.5rem;"><i
+                                                class="fa-solid fa-pen"></i></button>
+                                        <button class="btn btn-outline"
+                                            style="padding: 0.25rem 0.5rem; color: var(--danger-color); border-color: var(--danger-color);"><i
+                                                class="fa-solid fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bank View -->
+            <section id="bank" class="view-section">
+                <div style="display: flex; justify-content: flex-end; margin-bottom: 1rem; gap: 10px;">
+                    <button class="btn btn-outline"
+                        style="color: var(--danger-color); border-color: var(--danger-color);"
+                        onclick="withdrawMoney()"><i class="fa-solid fa-minus"></i> Chiqim Qilish</button>
+                    <button class="btn btn-primary" onclick="topUpBalance()"><i class="fa-solid fa-plus"></i> Hisobni
+                        To'ldirish</button>
+                </div>
+                <div class="stats-grid">
+                    <div class="card stat-card">
+                        <div class="stat-title">Asosiy Hisob</div>
+                        <div class="stat-value" id="bank-balance">128,450,000 UZS</div>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="stat-title">Karta (Terminal)</div>
+                        <div class="stat-value">45,100,000 UZS</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Tranzaksiyalar Tarixi</h3>
+                    <p style="color: var(--text-secondary); padding: 1rem 0;">Hozircha tranzaksiyalar yo'q.</p>
+                </div>
+            </section>
+
+            <!-- Settings View -->
+            <section id="settings" class="view-section">
+                <div class="card">
+                    <h3>Platforma Sozlamalari</h3>
+                    <div style="margin-top: 1rem;">
+                        <button class="btn btn-primary" id="reset-data">Tizimni Tozalash</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Coaches View -->
+            <section id="coaches" class="view-section">
+                <div class="card">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                        <h3>Bizning Murabbiylarimiz</h3>
+                        <button class="btn btn-primary"><i class="fa-solid fa-user-plus"></i> Yangi Murabbiy</button>
+                    </div>
+                    <div class="coach-grid" id="coaches-grid">
+                        <!-- JS renders coaches here -->
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
