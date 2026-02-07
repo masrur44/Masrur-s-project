@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mijoz Kabineti - FitnesPRO</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Client specific overrides for mobile app feel */
+        body {
+            background-color: var(--background-color);
+            padding-bottom: 70px;
+            /* Space for bottom nav */
+        }
+
+        .client-container {
+            max-width: 480px;
+            margin: 0 auto;
+            min-height: 100vh;
+            background-color: var(--background-color);
+            position: relative;
+        }
+
+        .client-header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 2rem 1.5rem 4rem;
+            border-bottom-left-radius: 2rem;
+            border-bottom-right-radius: 2rem;
+            text-align: center;
+        }
+
+        .client-avatar {
+            width: 80px;
+            height: 80px;
+            background-color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin: 0 auto 1rem;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .client-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .client-status {
+            font-size: 0.875rem;
+            opacity: 0.9;
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            display: inline-block;
+        }
+
+        .content-card {
+            background-color: var(--surface-color);
+            margin: -2rem 1.5rem 1.5rem;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            color: var(--text-secondary);
+        }
+
+        .info-value {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .qr-placeholder {
+            background-color: white;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            margin-top: 1.5rem;
+            border: 2px dashed var(--border-color);
+        }
+
+        .qr-placeholder i {
+            font-size: 4rem;
+            color: var(--text-primary);
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: var(--surface-color);
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-around;
+            padding: 0.75rem 0;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+            z-index: 100;
+        }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.25rem;
+            cursor: pointer;
+        }
+
+        .nav-btn.active {
+            color: var(--primary-color);
+        }
+
+        .nav-btn i {
+            font-size: 1.25rem;
+        }
+
+        /* Views */
+        .view-section {
+            display: none;
+        }
+
+        .view-section.active {
+            display: block;
+        }
+
+        /* Tariffs Grid */
+        .tariff-card {
+            border: 1px solid var(--border-color);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .tariff-price {
+            color: var(--primary-color);
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin: 0.5rem 0;
+        }
+
+        .schedule-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .time-box {
+            background-color: var(--background-color);
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            min-width: 70px;
+        }
+
+        .schedule-info h4 {
+            margin-bottom: 0.25rem;
+        }
+
+        .schedule-info p {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="client-container">
+
+        <!-- Home View -->
+        <section id="home" class="view-section active">
+            <div class="client-header">
+                <div class="client-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <div class="client-name">Azizbek Tursunov</div>
+                <div class="client-status">Faol A'zo</div>
+            </div>
+
+            <div class="content-card">
+                <h3>Mening Obunam</h3>
+                <div class="info-row">
+                    <span class="info-label">Tarif:</span>
+                    <span class="info-value">Standart Oylik</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Tugash sanasi:</span>
+                    <span class="info-value">05.03.2026</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Qolgan kunlar:</span>
+                    <span class="info-value">28 kun</span>
+                </div>
+
+                <div class="qr-placeholder">
+                    <i class="fa-solid fa-qrcode"></i>
+                    <p style="margin-top: 0.5rem; color: var(--text-secondary); font-size: 0.875rem;">Turniket uchun QR
+                        Kod</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tariffs View -->
+        <section id="tariffs" class="view-section">
+            <div class="client-header" style="padding-bottom: 2rem; border-radius: 0;">
+                <h2>Tariflar Rejasi</h2>
+            </div>
+            <div class="content-card" style="margin-top: 1.5rem;">
+                <div class="tariff-card">
+                    <h3>Standart Oylik</h3>
+                    <div class="tariff-price">350,000 UZS</div>
+                    <p style="color: var(--text-secondary); margin-bottom: 1rem;">Cheklovsiz kirish 1 oy davomida</p>
+                    <button class="btn btn-primary" style="width: 100%;">Sotib Olish</button>
+                </div>
+                <div class="tariff-card">
+                    <h3>VIP Yillik</h3>
+                    <div class="tariff-price">3,500,000 UZS</div>
+                    <p style="color: var(--text-secondary); margin-bottom: 1rem;">1 yil davomida barcha imkoniyatlar</p>
+                    <button class="btn btn-primary" style="width: 100%;">Sotib Olish</button>
+                </div>
+            </div>
+        </section>
+
+        </section>
+
+        <!-- Coaches View -->
+        <section id="coaches" class="view-section">
+            <div class="client-header" style="padding-bottom: 2rem; border-radius: 0;">
+                <h2>Bizning Jamoa</h2>
+            </div>
+            <div class="coach-grid" id="client-coaches-grid" style="padding: 0 1.5rem; margin-top: 1.5rem;">
+                <!-- JS renders coaches here -->
+            </div>
+        </section>
+
+        <!-- Schedule View -->
+        <section id="schedule" class="view-section">
+            <div class="client-header" style="padding-bottom: 2rem; border-radius: 0;">
+                <h2>Mashg'ulotlar Jadvali</h2>
+            </div>
+            <div class="content-card" style="margin-top: 1.5rem;">
+                <h3>Bugun</h3>
+                <div class="schedule-item">
+                    <div class="time-box">
+                        <strong>10:00</strong>
+                    </div>
+                    <div class="schedule-info">
+                        <h4>Yoga</h4>
+                        <p>Murabbiy: Madina K.</p>
+                    </div>
+                </div>
+                <div class="schedule-item">
+                    <div class="time-box">
+                        <strong>14:00</strong>
+                    </div>
+                    <div class="schedule-info">
+                        <h4>Crossfit</h4>
+                        <p>Murabbiy: Jamshid A.</p>
+                    </div>
+                </div>
+                <div class="schedule-item">
+                    <div class="time-box">
+                        <strong>18:30</strong>
+                    </div>
+                    <div class="schedule-info">
+                        <h4>Zumba</h4>
+                        <p>Murabbiy: Oksana</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bottom Nav -->
+        <nav class="bottom-nav">
+            <button class="nav-btn active" data-target="home">
+                <i class="fa-solid fa-house"></i>
+                <span>Kabinet</span>
+            </button>
+            <button class="nav-btn" data-target="tariffs">
+                <i class="fa-solid fa-tag"></i>
+                <span>Tariflar</span>
+            </button>
+            <button class="nav-btn" data-target="schedule">
+                <i class="fa-solid fa-calendar-days"></i>
+                <span>Jadval</span>
+            </button>
+            <button class="nav-btn" data-target="coaches">
+                <i class="fa-solid fa-users"></i>
+                <span>Jamoa</span>
+            </button>
+            <a href="index.html" class="nav-btn" style="text-decoration: none;">
+                <i class="fa-solid fa-user-shield"></i>
+                <span>Admin</span>
+            </a>
+        </nav>
+
+    </div>
+
+    <script src="client.js"></script>
+</body>
+
+</html>
